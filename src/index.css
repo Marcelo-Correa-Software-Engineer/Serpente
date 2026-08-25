@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lilita One", "Trebuchet MS", cursive;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #06251a;
+  color: #e7f6ec;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: #fbbf24;
+  color: #123c28;
+}
+
+/* ---- fundo do jardim ---- */
+.page-bg {
+  background-color: #06251a;
+  background-image:
+    radial-gradient(rgba(74, 222, 128, 0.065) 1.2px, transparent 1.7px),
+    radial-gradient(1000px 620px at 10% -10%, rgba(74, 222, 128, 0.16), transparent 62%),
+    radial-gradient(900px 640px at 106% 112%, rgba(251, 191, 36, 0.12), transparent 60%),
+    radial-gradient(700px 500px at 90% -8%, rgba(56, 189, 248, 0.06), transparent 55%);
+  background-size: 26px 26px, auto, auto, auto;
+}
+
+.title-shadow {
+  text-shadow: 0 3px 0 rgba(4, 34, 20, 0.95), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- animações ---- */
+@keyframes pop {
+  0% { transform: scale(1.65); }
+  100% { transform: scale(1); }
+}
+.score-pop {
+  display: inline-block;
+  animation: pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.overlay-fade {
+  animation: fadein 0.3s ease both;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.93); }
+  to { opacity: 1; transform: none; }
+}
+.panel-rise {
+  animation: riseIn 0.5s cubic-bezier(0.2, 1.35, 0.4, 1) both;
+}
+
+.anim-delay {
+  animation-delay: 0.55s;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50% { transform: translateY(-24px); opacity: 0.95; }
+}
+.firefly {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fde68a;
+  box-shadow: 0 0 12px 3px rgba(253, 230, 138, 0.5);
+  animation: floaty 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.09); }
+}
+.badge-pulse {
+  animation: badgePulse 0.75s ease-in-out infinite;
+}
+
+@keyframes bobLogo {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+.logo-bob {
+  animation: bobLogo 3.2s ease-in-out infinite;
+}
+
+/* ---- teclas ---- */
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 6px;
+  border: 1px solid #2f6b4a;
+  border-bottom-width: 3px;
+  background: #0d3a28;
+  color: #d9f99d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ---- visibilidade por tipo de ponteiro ---- */
+.dpad { display: none; }
+.touch-hints { display: none; }
+@media (pointer: coarse) {
+  .dpad { display: grid; }
+  .kbd-hints { display: none !important; }
+  .touch-hints { display: flex; }
+}
